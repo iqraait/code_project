@@ -1,0 +1,242 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Success — Operation Completed</title>
+  <style>
+    :root{
+      --bg1: #0f172a;   /* dark navy */
+      --bg2: #071033;   /* deeper */
+      --accent: #60a5fa; /* sky blue */
+      --accent-2: #7c3aed; /* violet */
+      --card: rgba(255,255,255,0.06);
+      --glass: rgba(255,255,255,0.06);
+      --text: #e6eef8;
+      --muted: #a8c0ff;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: radial-gradient(1200px 600px at 10% 10%, rgba(124,58,237,0.12), transparent 10%),
+                  radial-gradient(900px 400px at 90% 90%, rgba(96,165,250,0.08), transparent 10%),
+                  linear-gradient(180deg, var(--bg1), var(--bg2));
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:32px;
+    }
+
+    .card{
+      width:100%;
+      max-width:920px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+      border-radius:16px;
+      padding:32px;
+      box-shadow: 0 8px 30px rgba(2,6,23,0.6);
+      display:flex;
+      gap:24px;
+      align-items:center;
+      position:relative;
+      overflow:visible;
+      border: 1px solid rgba(255,255,255,0.04);
+    }
+
+    .illustration{
+      flex:0 0 220px;
+      height:220px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      border-radius:12px;
+      background: linear-gradient(135deg, rgba(124,58,237,0.14), rgba(96,165,250,0.09));
+      box-shadow: inset 0 -6px 18px rgba(2,6,23,0.25);
+    }
+
+    .check {
+      width:140px;
+      height:140px;
+    }
+
+    .content{
+      flex:1;
+      min-width:0;
+    }
+
+    h1{
+      margin:0 0 8px 0;
+      font-size:28px;
+      letter-spacing:-0.02em;
+      color:var(--text);
+    }
+
+    p.lead{
+      margin:0 0 18px 0;
+      color:var(--muted);
+      line-height:1.45;
+      font-size:15px;
+    }
+
+    .meta{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-bottom:18px;
+    }
+
+    .chip{
+      background: var(--card);
+      color:var(--muted);
+      padding:8px 12px;
+      border-radius:999px;
+      font-size:13px;
+      border:1px solid rgba(255,255,255,0.02);
+      display:inline-flex;
+      gap:8px;
+      align-items:center;
+      backdrop-filter: blur(4px);
+    }
+
+    .actions{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      flex-wrap:wrap;
+    }
+
+    .btn{
+      -webkit-appearance:none;
+      border:0;
+      padding:10px 16px;
+      font-size:15px;
+      border-radius:10px;
+      cursor:pointer;
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      text-decoration:none;
+    }
+
+    .btn-primary{
+      background:linear-gradient(90deg,var(--accent),var(--accent-2));
+      color:white;
+      box-shadow: 0 8px 20px rgba(124,58,237,0.16);
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .btn-outline{
+      background:transparent;
+      color:var(--text);
+      border:1px solid rgba(255,255,255,0.06);
+    }
+
+    .small{
+      font-size:13px;
+      color:var(--muted);
+    }
+
+    /* confetti pieces */
+    .confetti {
+      position:absolute;
+      inset:0;
+      pointer-events:none;
+      overflow:visible;
+    }
+    .confetti span{
+      position:absolute;
+      width:8px;height:14px;
+      opacity:0.95;
+      transform-origin:center;
+      animation:fall linear infinite;
+      border-radius:2px;
+    }
+    @keyframes fall {
+      0%{ transform: translateY(-40vh) rotate(0deg); opacity:1;}
+      100%{ transform: translateY(60vh) rotate(360deg); opacity:0;}
+    }
+
+    /* responsive */
+    @media (max-width:720px){
+      .card{flex-direction:column;align-items:stretch;padding:22px}
+      .illustration{width:100%;height:160px;flex:unset}
+      .check{width:96px;height:96px}
+      h1{font-size:22px}
+    }
+  </style>
+</head>
+<body>
+  <div class="card" role="region" aria-labelledby="success-title">
+    <!-- confetti -->
+    <div class="confetti" aria-hidden="true">
+      <!-- generate some spans in different positions -->
+      <span style="left:6%; top:6%; background:#7c3aed; animation-duration:3.8s; transform: rotate(12deg)"></span>
+      <span style="left:24%; top:2%; background:#60a5fa; animation-duration:3.2s"></span>
+      <span style="left:44%; top:8%; background:#34d399; animation-duration:4.1s"></span>
+      <span style="left:62%; top:4%; background:#f59e0b; animation-duration:3.6s"></span>
+      <span style="left:84%; top:6%; background:#ef4444; animation-duration:4.3s"></span>
+    </div>
+
+    <div class="illustration" aria-hidden="true">
+      <!-- happy check SVG -->
+      <svg class="check" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Success">
+        <defs>
+          <linearGradient id="g1" x1="0" x2="1" y1="0" y2="1">
+            <stop offset="0" stop-color="#60A5FA"/>
+            <stop offset="1" stop-color="#7C3AED"/>
+          </linearGradient>
+        </defs>
+        <circle cx="60" cy="60" r="56" fill="url(#g1)" opacity="0.12"/>
+        <circle cx="60" cy="60" r="48" fill="rgba(255,255,255,0.03)"/>
+        <path d="M33 62 L52 81 L87 36" stroke="url(#g1)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+
+    <div class="content">
+      <h1 id="success-title">Success! Your action completed.</h1>
+      <p class="lead">
+        {% if message %}
+          {{ message }}
+        {% else %}
+          Everything finished smoothly — data was processed and stored successfully.
+        {% endif %}
+      </p>
+
+      <div class="meta" role="list" aria-label="summary">
+        <div class="chip" role="listitem">✅ Status: <strong style="margin-left:8px">Completed</strong></div>
+        <div class="chip" role="listitem">⏱️ Time: <strong style="margin-left:8px">{% now "Y-m-d H:i:s" %}</strong></div>
+        <div class="chip" role="listitem">📦 Processed: <strong style="margin-left:8px">{{ processed_size|default:"—" }}</strong></div>
+      </div>
+
+      <div class="actions" role="group" aria-label="actions">
+          <!-- home icon -->
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 10.5L12 4l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V10.5z" stroke="white" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Back to home
+        </a>
+
+        <button class="btn btn-outline" onclick="window.history.back()" title="Go back to previous page">← Go back</button>
+
+          View report
+        </a>
+      </div>
+
+      <p class="small" style="margin-top:14px">If you need to download logs or results, look in <code>/var/www/yourapp/outputs</code> or visit the <strong>Reports</strong> page.</p>
+    </div>
+  </div>
+
+  <!-- optional small script to auto-dismiss or focus for accessibility -->
+  <script>
+    // focus the primary action for keyboard users
+    (function(){
+      var primary = document.querySelector('.btn.btn-primary');
+      if(primary) primary.focus();
+    })();
+  </script>
+</body>
+</html>

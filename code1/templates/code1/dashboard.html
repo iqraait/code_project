@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IQRAA Hospital - Code Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Card hover animation */
+    .card:hover {
+      transform: translateY(-6px) scale(1.05);
+      box-shadow: 0 20px 35px rgba(0, 0, 0, 0.2);
+    }
+    .count {
+      font-size: 3rem;
+      font-weight: 800;
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-b from-gray-100 to-gray-200 min-h-screen flex flex-col">
+
+  <!-- ✅ Responsive Navbar -->
+  <nav class="bg-white shadow-md sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between h-16 items-center">
+      </div>
+    </div>
+  </nav>
+
+  <!-- ✅ Page Header -->
+  <header class="text-center mt-12 mb-8 px-4">
+    <h2 class="text-4xl sm:text-5xl font-extrabold text-gray-800">Emergency Code Forms</h2>
+    <p class="text-gray-500 mt-2 text-lg">Access and monitor all hospital emergency drill assessments</p>
+  </header>
+
+  <!-- ✅ Code Cards Grid -->
+  <main class="flex-grow flex justify-center">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10 w-11/12 max-w-6xl mb-20">
+
+      <!-- Code Blue -->
+      <a href="{% url 'code_blue' %}" class="block transform transition card">
+        <div class="bg-gradient-to-br from-blue-600 to-blue-500 text-white rounded-3xl shadow-2xl p-8 text-center">
+          <h2 class="text-3xl font-bold mb-2">Code Blue</h2>
+          <p class="text-blue-100 text-lg mb-6">Emergency Response Assessment</p>
+          <div class="count">{{ code_blue_count }}</div>
+          <p class="mt-2 text-sm opacity-90">Total assessments recorded</p>
+        </div>
+      </a>
+
+      <!-- Code Pink -->
+      <a href="{% url 'code_pink_form' %}" class="block transform transition card">
+        <div class="bg-gradient-to-br from-pink-500 to-pink-400 text-white rounded-3xl shadow-2xl p-8 text-center">
+          <h2 class="text-3xl font-bold mb-2">Code Pink</h2>
+          <p class="text-pink-100 text-lg mb-6">Child Abduction / Infant Security</p>
+          <div class="count">{{ code_pink_count }}</div>
+          <p class="mt-2 text-sm opacity-90">Total assessments recorded</p>
+        </div>
+      </a>
+
+      <!-- Code Yellow -->
+      <a href="{% url 'code_yellow_form' %}" class="block transform transition card">
+        <div class="bg-gradient-to-br from-yellow-400 to-amber-400 text-gray-900 rounded-3xl shadow-2xl p-8 text-center">
+          <h2 class="text-3xl font-bold mb-2">Code Yellow</h2>
+          <p class="text-yellow-100 text-lg mb-6">Disaster Preparedness Drill</p>
+          <div class="count">{{ code_yellow_count }}</div>
+          <p class="mt-2 text-sm opacity-90">Total assessments recorded</p>
+        </div>
+      </a>
+
+    </div>
+  </main>
+
+  <!-- ✅ Footer -->
+  <footer class="text-center py-6 text-gray-500 text-sm border-t border-gray-300">
+    © {{ now.year }} IQRAA Hospital | Emergency Response Department
+  </footer>
+
+</body>
+</html>

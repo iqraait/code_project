@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Code Yellow Assessment HIS Down</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+    :root {
+      --primary: #fef08a;        /* soft light yellow */
+      --primary-dark: #fde047;   /* slightly deeper yellow */
+      --accent: #fff9c2;         /* pale yellow accent */
+      --bg-light: #fffef6;       /* very light yellow background */
+      --card-bg: rgba(255, 255, 240, 0.9);
+      --card-blur: 8px;
+      --text-dark: #2e2e2e;
+      --text-muted: #6b6b6b;
+      --border-color: rgba(250, 204, 21, 0.3);
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background-color: var(--bg-light);
+      color: var(--text-dark);
+      line-height: 1.6;
+    }
+
+    /* ===== HEADER ===== */
+    .header {
+      background: linear-gradient(-45deg, #fff9c2, #fef08a, #fde047, #fff9c2);
+      background-size: 400% 400%;
+      animation: gradientShift 15s ease infinite;
+      color: #3a3a3a;
+      text-align: center;
+      padding: 45px 20px;
+      border-bottom: 3px solid var(--primary-dark);
+      box-shadow: 0 3px 15px rgba(0, 0, 0, 0.08);
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .header h1 {
+      margin: 0;
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .header p {
+      margin: 8px 0 0;
+      font-size: 1rem;
+      color: #4b4b4b;
+    }
+
+    /* ===== FORM WRAPPER ===== */
+    .form-wrapper {
+      max-width: 900px;
+      margin: 50px auto;
+      background-color: var(--card-bg);
+      backdrop-filter: blur(var(--card-blur));
+      padding: 45px 50px;
+      border-radius: 18px;
+      box-shadow: 0 6px 25px rgba(0, 0, 0, 0.07);
+      border: 1px solid var(--border-color);
+      transition: all 0.3s ease;
+    }
+
+    .form-wrapper:hover {
+      box-shadow: 0 10px 35px rgba(0, 0, 0, 0.1);
+    }
+
+    h2.section-title {
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-top: 35px;
+      margin-bottom: 20px;
+      border-left: 6px solid var(--primary);
+      padding-left: 14px;
+      background: linear-gradient(to right, var(--accent), transparent);
+      border-radius: 6px;
+    }
+
+    .field {
+      margin-bottom: 20px;
+    }
+
+    label {
+      font-weight: 600;
+      display: block;
+      margin-bottom: 6px;
+      color: var(--text-dark);
+    }
+
+    input[type="text"],
+    input[type="date"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 14px 16px;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      font-size: 15px;
+      background-color: #fffef6;
+      transition: all 0.2s ease;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--primary-dark);
+      box-shadow: 0 0 8px rgba(254, 240, 138, 0.4);
+      background-color: #fff;
+      outline: none;
+    }
+
+    /* ===== CRITERIA BOX ===== */
+    .criteria-box {
+      background: rgba(255, 250, 220, 0.85);
+      backdrop-filter: blur(6px);
+      border-left: 5px solid var(--primary);
+      padding: 18px 22px;
+      border-radius: 16px;
+      margin-bottom: 20px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .criteria-box:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(254, 240, 138, 0.25);
+    }
+
+    .remark-field textarea {
+      height: 70px;
+    }
+
+    /* ===== BUTTON ===== */
+    button {
+      background: linear-gradient(135deg, #fef08a, #fde047, #fff9c2);
+      color: #3a3a3a;
+      font-weight: 700;
+      font-size: 16px;
+      padding: 16px 24px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      width: 100%;
+      margin-top: 25px;
+    }
+
+    button:hover {
+      background: linear-gradient(135deg, #fde047, #fef08a, #fff9c2);
+      transform: scale(1.03);
+      box-shadow: 0 5px 18px rgba(254, 240, 138, 0.4);
+    }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      text-align: center;
+      margin-top: 35px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 600px) {
+      .form-wrapper {
+        padding: 30px 25px;
+      }
+      .header h1 {
+        font-size: 1.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <h1>Code Yellow Assessment HIS Down</h1>
+    <p>His Down Mock Drill Report</p>
+  </div>
+
+  <div class="form-wrapper">
+    <form method="POST">
+      {% csrf_token %}
+      
+      <h2 class="section-title">Basic Information</h2>
+      <div class="field">
+        <label for="{{ form.date_of_drill.id_for_label }}">{{ form.date_of_drill.label }}</label>
+        {{ form.date_of_drill }}
+      </div>
+
+      <div class="field">
+        <label for="{{ form.department.id_for_label }}">{{ form.department.label }}</label>
+        {{ form.department }}
+      </div>
+
+      <h2 class="section-title">Assessment Criteria</h2>
+      {% for field in form %}
+        {% if "point_" in field.name %}
+          <div class="criteria-box">
+            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+            {{ field }}
+          </div>
+        {% endif %}
+      {% endfor %}
+
+      <h2 class="section-title">Remarks & Observer Info</h2>
+      <div class="field">
+        <label for="{{ form.remarks.id_for_label }}">{{ form.remarks.label }}</label>
+        {{ form.remarks }}
+      </div>
+
+      <div class="field">
+        <label for="{{ form.other_comments.id_for_label }}">{{ form.other_comments.label }}</label>
+        {{ form.other_comments }}
+      </div>
+
+      <div class="field">
+        <label for="{{ form.observer_name.id_for_label }}">{{ form.observer_name.label }}</label>
+        {{ form.observer_name }}
+      </div>
+
+      <button type="submit">Submit Assessment</button>
+    </form>
+
+    <div class="footer">© {{ now|date:"Y" }} Hospital Safety Department | Confidential</div>
+  </div>
+
+</body>
+</html>
